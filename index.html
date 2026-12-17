@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Undangan Pernikahan Reihan &amp; Sindi</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Playfair+Display:wght@400;600&family=Mrs+Saint+Delafield&family=Amiri&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+<div class="stage curtain" aria-hidden="true"></div>
+<div class="brand">@el_hayhayy</div>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Putar musik" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/>
+    <path d="M10 16V8l6-1.5V14"/>
+    <circle cx="8.5" cy="16" r="1.6"/>
+    <circle cx="14.5" cy="14" r="1.6"/>
+    <path class="slash" d="M5 5l14 14"/>
+  </svg>
+</button>
+<nav class="dots" id="dots" aria-label="Navigasi slide"></nav>
+
+<main id="slides">
+
+  <!-- 1. COVER -->
+  <section class="slide active" id="cover" data-title="Cover">
+    <div class="cover-bg curtain l-bg"></div>
+    <div class="layer l-text">
+      <h1 class="cover-title script up" style="--i:0">You’re Invited<small>to Our Wedding</small></h1>
+    </div>
+    <div class="layer l-env">
+      <div id="amplopnutup" class="slot l-item" data-asset="amplopnutup" data-label="Amplop tutup"></div>
+      <button class="open-btn" id="openBtn" type="button">Buka Undangan</button>
+    </div>
+    <div class="layer layer-fill l-flower">
+      <div class="slot c-flower c-fa" data-asset="flowerA" data-label="Bunga"></div>
+      <div class="slot c-flower c-fb" data-asset="flowerB" data-label="Bunga"></div>
+    </div>
+  </section>
+
+  <!-- 2. AMPLOP TERBUKA -->
+  <section class="slide" id="amplop" data-title="Amplop">
+    <div class="fx"><div class="card sway">
+      <div id="amplopbuka" class="slot card-bg l-item" data-asset="amplopbuka" data-label="Amplop buka"></div>
+      <div class="card-center l-text">
+        <div class="script up names" style="--i:0">Reihan<br>&amp;<br>Sindi</div>
+      </div>
+      <div class="slot flower l-flower f-tl" data-asset="flowerA"></div>
+      <div class="slot flower l-flower f-br" data-asset="flowerB"></div>
+    </div></div>
+  </section>
+
+  <!-- 3. AYAT -->
+  <section class="slide" id="ayat" data-title="Ayat">
+    <div class="fx"><div class="lace sway">
+            <div id="rendalengkung" class="slot card-bg l-item" data-asset="rendalengkung" data-label="renda lengkung"></div>
+      <div class="lace-text l-text">
+        <h3 class="up" style="--i:0">QS. Ar-Rum Ayat 21</h3>
+        <p class="arab up" style="--i:1">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ</p>
+        <p class="up" style="--i:2">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berpikir.”</p>
+      </div>
+       <div class="slot flower l-flower f-tl" data-asset="flowerA"></div>
+      <div class="slot flower l-flower f-br" data-asset="flowerB"></div>
+    </div></div>
+  </section>
+
+  <!-- 4. MEMPELAI -->
+  <section class="slide" id="mempelai" data-title="Mempelai">
+    <div class="fx"><div class="card sway">
+      <div class="slot card-bg l-item" data-asset="card" data-label="Kartu"></div>
+      <div class="card-text l-text">
+        <div class="bismillah up" style="--i:0">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <p class="up" style="--i:1">Assalamu’alaikum Warahmatullahi Wabarakatuh<br>Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di hari bahagia kami</p>
+        <div class="person up" style="--i:2">
+          <div id="pr" class="slot l-item" data-asset="bride" data-label="Mempelai wanita"></div>
+          <div class="info">
+            <h4>Sindi Ardila Wati</h4>
+            <p>Putri pertama<br>Bapak Sayumi &amp; Ibu Kasmawati</p>
+          </div>
+        </div>
+        <div class="amp up" style="--i:3">&amp;</div>
+        <div class="person r up" style="--i:4">
+          <div id="lk" class="slot l-item" data-asset="groom" data-label="Mempelai pria"></div>
+          <div class="info">
+            <h4>Muhammad Reihan</h4>
+            <p>Putra pertama dari<br>Bpk Muhammad Nursan &amp; Ibu Siti Ulpah</p>
+          </div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 5. TANGGAL -->
+  <section class="slide" id="tanggal" data-title="Tanggal">
+    <div class="fx"><div class="card sway">
+      <div class="slot card-bg l-item" data-asset="card" data-label="Kartu"></div>
+      <div class="card-center date l-text">
+        <div class="script up" style="--i:0">Save the date</div>
+        <div class="day up" style="--i:1">Sabtu,</div>
+        <div class="num up" style="--i:2">26</div>
+        <div class="month up" style="--i:3">Desember 2026</div>
+      </div>
+      <div class="slot flower l-flower f-tl" data-asset="flowerA"></div>
+      <div class="slot flower l-flower f-br" data-asset="flowerB"></div>
+    </div></div>
+  </section>
+
+  <!-- 6. ACARA + GOOGLE MAPS -->
+  <section class="slide" id="acara" data-title="Acara">
+    <div class="fx"><div class="card sway">
+      <div class="slot card-bg l-item" data-asset="card" data-label="Kartu"></div>
+      <div class="card-center event l-text">
+        <h5 class="up" style="--i:0">Akad Nikah</h5>
+        <p class="up" style="--i:0">Pukul 09.00 s/d Selesai</p>
+        <h5 class="up" style="--i:1">Resepsi Pernikahan</h5>
+        <p class="up" style="--i:1">Pukul 09.00 s/d Selesai</p>
+        <div class="map up" style="--i:2">
+          <iframe title="Lokasi acara" loading="lazy" referrerpolicy="no-referrer-when-downgrade" data-map-frame></iframe>
+          <a data-map-link target="_blank" rel="noopener" aria-label="Buka lokasi di Google Maps"></a>
+        </div>
+        <div class="venue-name up" style="--i:3">Rumah Mempelai wanita</div>
+        <p class="venue-addr up" style="--i:3">kp. Cipaeh gebang Ds. Cibetok kec. Gunung kaler </p>
+        <a class="map-btn up" style="--i:4" data-map-link target="_blank" rel="noopener">Buka Google Maps</a>
+      </div>
+      <div class="slot flower l-flower f-tl" data-asset="flowerA"></div>
+      <div class="slot flower l-flower f-br" data-asset="flowerB"></div>
+    </div></div>
+  </section>
+
+    <!-- 6B. GIFT -->
+  <section class="slide" id="gift" data-title="Gift">
+    <div class="fx"><div class="card sway">
+     <div id="rendakotak" class="slot card-bg l-item" data-asset="rendakotak" data-label="renda kotak"></div>
+      <div class="card-center gift l-text">
+        <div class="script up" style="--i:0">Wedding Gift</div>
+        <p class="gift-note up" style="--i:1">Doa restu Anda adalah hadiah terindah. Jika ingin berbagi kebahagiaan, dapat melalui:</p>
+
+        <div class="acc up" style="--i:2" data-number="8880636732">
+          <div class="acc-bank">Bank BCA</div>
+          <div class="acc-num">8880636732</div>
+          <div class="acc-name">Muhammad Reihan</div>
+          <button type="button" class="copy-btn">Salin nomor</button>
+        </div>
+
+        <div class="acc up" style="--i:3" data-number="901317095655">
+          <div class="acc-bank">Bank Seabank</div>
+          <div class="acc-num">901317095655</div>
+          <div class="acc-name">Sindi Ardila Wati</div>
+          <button type="button" class="copy-btn">Salin nomor</button>
+        </div>
+      </div>
+      <div class="slot flower l-flower f-tl" data-asset="flowerA"></div>
+      <div class="slot flower l-flower f-br" data-asset="flowerB"></div>
+    </div></div>
+  </section>
+
+    <!-- 6C. KEHADIRAN -->
+  <section class="slide" id="rsvp" data-title="Kehadiran">
+    <div class="fx">
+      <div class="panel up" style="--i:0">
+        <h2>Konfirmasi Kehadiran</h2>
+        <p class="sub">Mohon konfirmasi kehadiran dan tinggalkan ucapan untuk kami.</p>
+
+        <form id="rsvpForm" autocomplete="off">
+          <label for="f-nama">Nama</label>
+          <input id="f-nama" name="nama" type="text" maxlength="60" required>
+
+          <fieldset class="choices">
+            <legend>Apakah Anda akan hadir?</legend>
+            <label class="opt"><input type="radio" name="kehadiran" value="Hadir"><span>Hadir</span></label>
+            <label class="opt"><input type="radio" name="kehadiran" value="Tidak Hadir"><span>Tidak Hadir</span></label>
+            <label class="opt"><input type="radio" name="kehadiran" value="Masih Ragu"><span>Masih Ragu</span></label>
+          </fieldset>
+
+          <div id="jumlahWrap" hidden>
+            <label for="f-jumlah">Jumlah tamu</label>
+            <select id="f-jumlah" name="jumlah">
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+            </select>
+          </div>
+
+          <label for="f-pesan">Ucapan &amp; doa</label>
+          <textarea id="f-pesan" name="pesan" rows="3" maxlength="500"></textarea>
+
+          <input class="hp" type="text" name="website" tabindex="-1" aria-hidden="true">
+          <button class="btn-main" type="submit">Kirim</button>
+          <p id="rsvpStatus" class="form-status" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6D. UCAPAN -->
+  <section class="slide" id="ucapan" data-title="Ucapan">
+    <div class="fx">
+      <div class="panel up" style="--i:0">
+        <h2>Ucapan &amp; Doa</h2>
+        <p class="sub">Terima kasih atas doa dan ucapan dari Bapak/Ibu/Saudara/i.</p>
+        <div id="wishList" class="wish-list">Memuat ucapan…</div>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- 7. PENUTUP -->
+  <section class="slide closing" id="penutup" data-title="Penutup">
+    <div class="fx"><div class="closing-box sway"><div class="l-text">
+      <p class="up" style="--i:0">Merupakan sebuah kehormatan dan kebahagiaan bagi kami, apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan do’a restu kepada kami.</p>
+      <p class="up" style="--i:1">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <div class="signature up" style="--i:2">
+        <div class="lead">Kami yang berbahagia,</div>
+        <div class="sign-names"><span class="a">Sindi</span><span class="and">&amp;</span><span class="b">Reihan</span></div>
+        <div class="slot couple l-item" data-asset="couple" data-label="Pasangan"></div>
+      </div>
+    </div></div></div>
+  </section>
+</main>
+<script src="main.js"></script>
+</body>
+</html>
