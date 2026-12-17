@@ -1,3 +1,4 @@
+
 /* ==========================================================
    A. PENGATURAN — edit di sini
    Gambar yang dikosongkan ("") otomatis disembunyikan.
@@ -162,23 +163,6 @@ fit();
    D. ANIMASI SCROLL & NAVIGASI
    ========================================================== */
 const slides = [...document.querySelectorAll(".slide")];
-let ticking = false;
-function updateSlides() {
-  const vh = window.innerHeight;
-  const rects = slides.map((s) => s.getBoundingClientRect());   // baca semua dulu (tanpa layout berulang)
-  slides.forEach((s, i) => {
-    const r = rects[i];
-    if (r.bottom < -vh * .2 || r.top > vh * 1.2) return;        // di luar layar: lewati
-    const v = Math.min(1, Math.abs(r.top / vh)).toFixed(2);
-    if (s._abs !== v) { s._abs = v; s.style.setProperty("--abs", v); }
-  });
-  ticking = false;
-}
-addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(updateSlides); } }, { passive: true });
-addEventListener("resize", updateSlides);
-addEventListener("orientationchange", updateSlides);
-updateSlides();
-
 const dots = document.getElementById("dots");
 const dotBtns = slides.map((s) => {
   const b = document.createElement("button");
@@ -189,11 +173,20 @@ const dotBtns = slides.map((s) => {
 });
 const io = new IntersectionObserver((entries) => {
   entries.forEach((e) => {
-    e.target.classList.toggle("active", e.isIntersecting);
     if (e.isIntersecting) dotBtns.forEach((b, i) => b.classList.toggle("on", slides[i] === e.target));
   });
 }, { threshold: 0, rootMargin: "-45% 0px -45% 0px" });
 slides.forEach((s) => io.observe(s));
+
+/* Slide dianggap "dekat" begitu mulai masuk layar: isi sudah tampil sebelum slide berhenti,
+   dan animasi hanya jalan di slide yang terlihat. */
+const near = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    e.target.classList.toggle("near", e.isIntersecting);
+    if (e.isIntersecting) e.target.classList.add("seen");
+  });
+}, { threshold: 0, rootMargin: "15% 0px 15% 0px" });
+slides.forEach((s) => near.observe(s));
 /* ==========================================================
    KUNCI SCROLL DI COVER — dibuka dengan tombol "Buka Undangan"
    ========================================================== */

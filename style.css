@@ -53,7 +53,7 @@ main { position: relative; z-index: 1; width: 100%; }
 
 .sway { animation: sway-card 5s ease-in-out infinite; }
 .up { opacity: 0; transform: translateY(24px); transition: opacity .9s ease, transform .9s ease; transition-delay: calc(var(--i, 0) * .15s + .2s); }
-.slide.active .up { opacity: 1; transform: none; }
+.slide.seen .up { opacity: 1; transform: none; }
 
 @keyframes sway-card   { 0%, 100% { transform: rotate(-.8deg) translateY(0); } 50% { transform: rotate(.8deg) translateY(-6px); } }
 @keyframes sway-flower { 0%, 100% { rotate: calc(var(--r) - 2.5deg); } 50% { rotate: calc(var(--r) + 2.5deg); } }
@@ -296,10 +296,10 @@ html { scroll-snap-type: y proximity; }          /* mandatory melawan parallax -
 .slide { scroll-snap-stop: normal; contain: paint; }
 .sway { will-change: transform; }
 /* hentikan animasi di slide yang tidak terlihat */
-.slide:not(.active) .sway,
-.slide:not(.active) .flower,
-.slide:not(.active) .c-flower,
-.slide:not(.active) #amplopnutup { animation-play-state: paused; }
+.slide:not(.near) .sway,
+.slide:not(.near) .flower,
+.slide:not(.near) .c-flower,
+.slide:not(.near) #amplopnutup { animation-play-state: paused; }
 /* blur di atas konten yang bergerak itu berat */
 .music-btn { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0,0,0,.65); }
 
@@ -322,3 +322,23 @@ html.locked, html.typing { scroll-snap-type: none; }
 @media (prefers-reduced-motion: reduce) {
   .l-bg, .l-text, .l-item, .l-env, .l-flower { translate: none !important; }
 }
+
+/* ===== SCROLL MULUS: tanpa parallax JS, isi slide tampil sebelum berhenti ===== */
+.l-bg, .l-text, .l-item, .l-env, .l-flower { translate: none !important; opacity: 1 !important; will-change: auto; }
+.up { transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--i, 0) * .08s); }
+html { background: #14160a; }
+.stage { height: 100%; }
+@supports (height: 100lvh) { .stage { height: 100lvh; } }   /* latar menutup layar saat bar alamat HP bergerak */
+
+/* ===== FORM KEHADIRAN: muat tanpa scroll, juga saat "Hadir" dipilih ===== */
+.panel { padding: 1rem .9rem; max-height: calc(var(--vh) - 3rem); }
+.panel h2 { font-size: 2.2rem; margin: .2rem 0 .3rem; }
+.panel .sub { font-size: .75rem; margin-bottom: .3rem; }
+.panel label, .panel legend { margin: .55rem 0 .2rem; }
+.panel input[type=text], .panel select, .panel textarea { padding: .5rem .7rem; }
+.opt span { padding: .5rem .3rem; }
+.btn-main { margin-top: .7rem; padding: .7rem; }
+.form-status { margin-top: .4rem; min-height: 1rem; }
+.panel .jumlah-row { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: .55rem; }
+.panel .jumlah-row label { margin: 0; }
+.panel .jumlah-row select { width: 5.5rem; }
