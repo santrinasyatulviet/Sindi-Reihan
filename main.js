@@ -1,4 +1,3 @@
-
 /* ==========================================================
    A. PENGATURAN — edit di sini
    Gambar yang dikosongkan ("") otomatis disembunyikan.
@@ -138,7 +137,6 @@ document.querySelectorAll("[data-lace]").forEach(buildLace);
 /* Auto-fit: kecilkan isi kartu otomatis jika melebihi area dalam kartu */
 function fit() {
   document.querySelectorAll(".card-text, .card-center, .lace-text").forEach((el) => {
-    el.style.scale = 1;
     const gap = parseFloat(getComputedStyle(el).rowGap) || 0;
     const kids = [...el.children];
     const h = kids.reduce((n, c) => {
@@ -150,8 +148,13 @@ function fit() {
   });
 }
 addEventListener("load", fit);
-addEventListener("resize", fit);
-addEventListener("orientationchange", fit);
+let lastW = innerWidth, fitTimer;
+addEventListener("resize", () => {
+  if (innerWidth === lastW) return;          // tinggi berubah karena bar alamat HP: abaikan
+  lastW = innerWidth;
+  clearTimeout(fitTimer); fitTimer = setTimeout(fit, 150);
+});
+addEventListener("orientationchange", () => setTimeout(() => { lastW = innerWidth; fit(); }, 350));
 if (document.fonts) document.fonts.ready.then(fit);
 fit();
 
@@ -162,10 +165,12 @@ const slides = [...document.querySelectorAll(".slide")];
 let ticking = false;
 function updateSlides() {
   const vh = window.innerHeight;
-  slides.forEach((s) => {
-    const r = s.getBoundingClientRect();
-    const d = Math.max(-1, Math.min(1, r.top / vh));
-    s.style.setProperty("--abs", Math.abs(d).toFixed(3));
+  const rects = slides.map((s) => s.getBoundingClientRect());   // baca semua dulu (tanpa layout berulang)
+  slides.forEach((s, i) => {
+    const r = rects[i];
+    if (r.bottom < -vh * .2 || r.top > vh * 1.2) return;        // di luar layar: lewati
+    const v = Math.min(1, Math.abs(r.top / vh)).toFixed(2);
+    if (s._abs !== v) { s._abs = v; s.style.setProperty("--abs", v); }
   });
   ticking = false;
 }

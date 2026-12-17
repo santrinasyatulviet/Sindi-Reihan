@@ -290,3 +290,35 @@ html.typing { scroll-snap-type: none; }
   .panel { max-height: none; }
   .wish-list { max-height: 60vh; }
 }
+
+/* ===== PERBAIKAN SCROLL MULUS ===== */
+html { scroll-snap-type: y proximity; }          /* mandatory melawan parallax -> patah-patah */
+.slide { scroll-snap-stop: normal; contain: paint; }
+.sway { will-change: transform; }
+/* hentikan animasi di slide yang tidak terlihat */
+.slide:not(.active) .sway,
+.slide:not(.active) .flower,
+.slide:not(.active) .c-flower,
+.slide:not(.active) #amplopnutup { animation-play-state: paused; }
+/* blur di atas konten yang bergerak itu berat */
+.music-btn { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(0,0,0,.65); }
+
+/* ===== BERHENTI DI SLIDE DENGAN MULUS ===== */
+html { scroll-snap-type: y mandatory; overscroll-behavior-y: none; }
+.slide { scroll-snap-align: start; scroll-snap-stop: always; }
+/* parallax lebih halus: gerak lebih pendek agar tidak terasa "melompat" saat berhenti */
+.l-bg     { translate: 0 calc(var(--abs) * -60px); }
+.l-text   { translate: 0 calc(var(--abs) * 50px); }
+.l-item   { translate: 0 calc(var(--abs) * 40px); }
+.l-env    { translate: 0 calc(var(--abs) * 90px); }
+.l-flower { translate: 0 calc(var(--abs) * 120px); }
+/* HP landscape: slide lebih tinggi dari layar, jangan dikunci */
+@media (max-height: 480px) and (orientation: landscape) {
+  html { scroll-snap-type: y proximity; }
+  .slide { scroll-snap-stop: normal; }
+}
+/* kunci cover & saat mengetik tetap menang */
+html.locked, html.typing { scroll-snap-type: none; }
+@media (prefers-reduced-motion: reduce) {
+  .l-bg, .l-text, .l-item, .l-env, .l-flower { translate: none !important; }
+}
